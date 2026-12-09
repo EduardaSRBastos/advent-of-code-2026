@@ -233,6 +233,94 @@ process.stdin.on("end", () => {
 
 <br>
 
+## ⭐Day 4
+
+### [Part 1](https://onecompiler.com/javascript/45bmvwadh)
+
+<details>
+  <summary>Code</summary>
+
+```javascript
+let input = "";
+
+process.stdin.on("data", (chunk) => {
+    input += chunk;
+});
+
+process.stdin.on("end", () => {
+    const payload = input.trim().split("\n");
+
+    let match;
+    let sum = 0;
+
+    for (let w = 0; w < payload.length; w++) {
+        for (let c = 1; c <= payload[w].length; c++) {
+            match = [];
+            let flag = 0;
+
+            for (let l = 0; l < payload[w].length; l++) {
+                if (payload[w][l] != "?" && match[l % c] == undefined)
+                    match[l % c] = payload[w][l];
+                else if (payload[w][l] != "?" && match[l % c] != payload[w][l]) {
+                    flag = 1;
+                    break;
+                }
+            }
+            if (flag == 0) {
+                sum += c;
+                break;
+            }
+        }
+    }
+    console.log("Result:", sum);
+});
+```
+
+</details>
+
+### [Part 2](https://onecompiler.com/javascript/45bmwdr4n)
+
+<details>
+  <summary>Code</summary>
+
+```javascript
+let input = "";
+
+process.stdin.on("data", (chunk) => {
+    input += chunk;
+});
+
+process.stdin.on("end", () => {
+    const payload = input.trim().split("\n").join("");
+
+    let match;
+    let sum = 0;
+
+    for (let c = 1; c <= payload.length; c++) {
+        match = [];
+        let flag = 0;
+
+        for (let l = 0; l < payload.length; l++) {
+            if (payload[l] != "?" && match[l % c] == undefined)
+                match[l % c] = payload[l];
+            else if (payload[l] != "?" && match[l % c] != payload[l]) {
+                flag = 1;
+                break;
+            }
+        }
+        if (flag == 0) {
+            sum += c;
+            break;
+        }
+    }
+    console.log("Result:", sum);
+});
+```
+
+</details>
+
+<br>
+
 ## Other years
 
 [2025 - JavaScript](https://github.com/EduardaSRBastos/advent-of-code-2025)
