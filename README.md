@@ -164,6 +164,75 @@ process.stdin.on("end", () => {
 
 <br>
 
+## ⭐Day 3
+
+### [Part 1](https://onecompiler.com/javascript/45bm9kwxp)
+
+<details>
+  <summary>Code</summary>
+
+```javascript
+let input = "";
+
+process.stdin.on("data", (chunk) => {
+    input += chunk;
+});
+
+process.stdin.on("end", () => {
+    const payload = input.trim().split("\n");
+    let sumSq = 0;
+
+    for (let i = 0; i < payload.length; i++) {
+        for (let j = 0; j < payload[i].length; j++) {
+            for (let s = 1; i + s < payload.length && j + s < payload[i].length; s++) {
+                if (payload[i][j] == "#" && payload[i + s][j] == "#" && payload[i + s][j + s] == "#" && payload[i][j + s] == "#") sumSq++;
+            }
+        }
+    }
+
+    console.log("Result:", sumSq);
+});
+```
+
+</details>
+
+### [Part 2](https://onecompiler.com/javascript/45bm8g2wq)
+
+<details>
+  <summary>Code</summary>
+
+```javascript
+let input = "";
+
+process.stdin.on("data", (chunk) => {
+    input += chunk;
+});
+
+process.stdin.on("end", () => {
+    const payload = input.trim().split("\n");
+    let sumSq = 0;
+
+    for (let i = 0; i < payload.length; i++) {
+        for (let j = 0; j < payload[i].length; j++) {
+            for (let di = 0; di < payload.length; di++) {
+                for (let dj = 1; dj < payload[i].length; dj++) {
+                    if (i + di + dj < payload.length && j + dj < payload[i].length && j - di >= 0 &&
+                        payload[i + di][j + dj] == "#" && payload[i][j] == "#" &&
+                        payload[i + dj][j - di] == "#" && payload[i + di + dj][j - di + dj] == "#")
+                        sumSq++;
+                }
+            }
+        }
+    }
+
+    console.log("Result:", sumSq);
+});
+```
+
+</details>
+
+<br>
+
 ## Other years
 
 [2025 - JavaScript](https://github.com/EduardaSRBastos/advent-of-code-2025)
